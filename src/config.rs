@@ -348,6 +348,8 @@ pub struct PeerConfig {
     #[serde(flatten)]
     pub show_my_cursor: ShowMyCursor,
     #[serde(flatten)]
+    pub mute_remote_audio: MuteRemoteAudio,
+    #[serde(flatten)]
     pub sync_init_clipboard: SyncInitClipboard,
     // Mouse wheel or touchpad scroll mode
     #[serde(
@@ -427,6 +429,7 @@ impl Default for PeerConfig {
             keyboard_mode: Self::default_keyboard_mode(),
             view_only: Default::default(),
             show_my_cursor: Default::default(),
+            mute_remote_audio: Default::default(),
             reverse_mouse_wheel: Self::default_reverse_mouse_wheel(),
             displays_as_individual_windows: Self::default_displays_as_individual_windows(),
             use_all_my_displays_for_the_remote_session:
@@ -2283,6 +2286,13 @@ serde_field_bool!(
     "show_my_cursor",
     default_show_my_cursor,
     "ShowMyCursor::default_show_my_cursor"
+);
+
+serde_field_bool!(
+    MuteRemoteAudio,
+    "mute_remote_audio",
+    default_mute_remote_audio,
+    "MuteRemoteAudio::default_mute_remote_audio"
 );
 
 serde_field_bool!(
